@@ -12,6 +12,18 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
       {
+        packages.default = pkgs.buildGoModule {
+          pname = "battleship-cli";
+          version = "0.1.0";
+          src = ./.;
+          vendorHash = "sha256-ponqu7FsGnN0FcS8bJwZpSiySL2RUaLweYz/k8t7p4I=";
+          ldflags = [ "-s" "-w" ];
+          meta = {
+            description = "Multiplayer Battleship over SSH";
+            mainProgram = "inter-face";
+          };
+        };
+
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             go
