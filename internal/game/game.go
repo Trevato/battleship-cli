@@ -148,6 +148,15 @@ func (g *Game) GetWinner() PlayerRole {
 	return g.Winner
 }
 
+// Forfeit ends the game with the given winner. Used for disconnects.
+func (g *Game) Forfeit(winner PlayerRole) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.Phase = PhaseGameOver
+	g.Winner = winner
+	g.HasWinner = true
+}
+
 // SkipTurn advances the turn to the other player without firing a shot.
 // Used when the turn timer expires.
 func (g *Game) SkipTurn() {

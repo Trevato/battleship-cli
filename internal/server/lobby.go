@@ -193,6 +193,7 @@ func (l *Lobby) DisconnectPlayer(p *Player) {
 	// Immediate forfeit — opponent wins.
 	phase := l.Game.GetPhase()
 	if phase == game.PhaseBattle || phase == game.PhasePlacement {
+		l.Game.Forfeit(p.Role.Opponent())
 		l.handleGameOver(p.Role.Opponent())
 	}
 }
@@ -257,11 +258,18 @@ func (l *Lobby) broadcastTurnStart() {
 func (l *Lobby) startTurnTimer() {
 	l.turnSecondsLeft = int(l.config.TurnTimeout.Seconds())
 
-	// Tick every second.
-	l.turnTicker = time.NewTicker(1 * time.Second)
+	// Capture ticker locally so the goroutine never reads the field
+	// (which may be niled by stopTurnTimer on another goroutine).
+	ticker := time.NewTicker(1 * time.Second)
+	l.turnTicker = ticker
 	go func() {
-		for range l.turnTicker.C {
+		for range ticker.C {
 			l.mu.Lock()
+			// If this ticker was superseded, exit cleanly.
+			if l.turnTicker != ticker {
+				l.mu.Unlock()
+				return
+			}
 			l.turnSecondsLeft--
 			seconds := l.turnSecondsLeft
 			currentTurn := l.Game.GetCurrentTurn()
@@ -272,7 +280,6 @@ func (l *Lobby) startTurnTimer() {
 				return
 			}
 
-			// Send tick to current turn player.
 			l.mu.Lock()
 			if p := l.Players[currentTurn]; p != nil {
 				p.Send(protocol.TurnTimerTickMsg{SecondsLeft: seconds})
