@@ -2,13 +2,19 @@
 
 Multiplayer SSH Battleship — Go + Bubbletea + Wish + Lip Gloss.
 
-## Build & Test
+## Build & Run
 
 ```sh
-go build ./...
-go vet ./...
-go test ./...
+go build ./...          # build
+go vet ./...            # lint
+go test ./...           # test
+go test -race ./...     # test with race detector
+go run .                # start server on :23234
+ssh localhost -p 23234  # connect and play
 ```
+
+Binary is named `battleship` when installed via Nix (`nix run github:Trevato/battleship-cli`).
+The Go module produces `inter-face` — the flake renames it in `postInstall`.
 
 ## Architecture
 

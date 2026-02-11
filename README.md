@@ -8,15 +8,42 @@ ssh play.trevato.dev
 
 Built with Go, [Bubbletea](https://github.com/charmbracelet/bubbletea), [Wish](https://github.com/charmbracelet/wish), and [Lip Gloss](https://github.com/charmbracelet/lipgloss). Styled with [Catppuccin Mocha](https://catppuccin.com).
 
+## Quick Start
+
+### Host a game locally
+
+```sh
+# With Nix (no clone needed)
+nix run github:Trevato/battleship-cli
+
+# Or clone and run
+go run .
+```
+
+This starts an SSH server on port 23234. Connect from any terminal:
+
+```sh
+ssh localhost -p 23234
+```
+
+### Play with someone on your network
+
+Start the server, then have them connect using your local IP:
+
+```sh
+ssh <your-ip> -p 23234
+```
+
+The `-l` flag sets your display name: `ssh <ip> -p 23234 -l captain`
+
 ## How to Play
 
-1. SSH in: `ssh play.trevato.dev` (or `ssh localhost -p 23234` for local)
-2. **Create Game** — get a 4-character code to share
-3. **Join Game** — enter a friend's code
-4. **Quick Match** — get paired with the next player who queues
-5. Place your fleet (hjkl to move, r to rotate, enter to place)
-6. Take turns firing shots (hjkl to aim, enter to fire)
-7. Sink all 5 ships to win
+1. **Create Game** — get a 4-character code to share
+2. **Join Game** — enter a friend's code
+3. **Quick Match** — get paired with the next player who queues
+4. Place your fleet (hjkl to move, r to rotate, enter to place)
+5. Take turns firing shots (hjkl to aim, enter to fire)
+6. Sink all 5 ships to win
 
 ### Controls
 
@@ -39,6 +66,16 @@ Built with Go, [Bubbletea](https://github.com/charmbracelet/bubbletea), [Wish](h
 | Submarine | 3 |
 | Destroyer | 2 |
 
+## Install
+
+```sh
+# Nix (adds `battleship` to your path)
+nix shell github:Trevato/battleship-cli
+
+# Or build from source
+go install github.com/trevato/inter-face@latest
+```
+
 ## Development
 
 ### Prerequisites
@@ -51,19 +88,19 @@ Built with Go, [Bubbletea](https://github.com/charmbracelet/bubbletea), [Wish](h
 # With Nix (recommended)
 nix develop   # or use direnv with `use flake` in .envrc
 
-# Run locally
+# Run the server
 go run .
 
-# Connect
-ssh localhost -p 23234 -l yourname
+# Connect (use two terminals for two players)
+ssh localhost -p 23234 -l player1
+ssh localhost -p 23234 -l player2
 ```
-
-The `-l` flag sets your username. Two terminals with different usernames gives you two players.
 
 ### Testing
 
 ```sh
-go test ./...
+go test ./...        # unit + integration tests
+go test -race ./...  # with race detector
 ```
 
 ### Project Structure
