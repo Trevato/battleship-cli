@@ -1,0 +1,36 @@
+# Binaries
+inter-face
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test
+*.test
+*.out
+coverage.txt
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SSH keys (generated at runtime)
+.ssh/
+*.pem
+ssh_host_*
+
+# Nix
+result
+.direnv/

@@ -1,0 +1,26 @@
+app = "inter-face"
+primary_region = "iad"
+
+[build]
+
+[mounts]
+  source = "ssh_data"
+  destination = "/data/.ssh"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "23234"
+  HOST_KEY_PATH = "/data/.ssh/host_key"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 23234
+
+  [[services.ports]]
+    port = 22
+    handlers = []
+
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 100
+    soft_limit = 50
