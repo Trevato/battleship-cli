@@ -18,9 +18,12 @@
           src = ./.;
           vendorHash = "sha256-ponqu7FsGnN0FcS8bJwZpSiySL2RUaLweYz/k8t7p4I=";
           ldflags = [ "-s" "-w" ];
+          postInstall = ''
+            mv $out/bin/inter-face $out/bin/battleship
+          '';
           meta = {
             description = "Multiplayer Battleship over SSH";
-            mainProgram = "inter-face";
+            mainProgram = "battleship";
           };
         };
 
